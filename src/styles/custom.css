@@ -1,0 +1,239 @@
+/* src/styles/custom.css */
+
+/* ==========================================
+   0. フォント（丸みのある親しみやすい書体）
+   ---------------------------------------------
+   astro.config.mjs 側 or 各ページの <head> で
+   Google Fonts を読み込む必要があります。例:
+   https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap
+   ========================================== */
+:root {
+	--carrot-font: 'M PLUS Rounded 1c', 'Zen Maru Gothic', system-ui, sans-serif;
+}
+
+body {
+	font-family: var(--carrot-font) !important;
+}
+
+/* ==========================================
+   1. ライトモード（スクリーンショットのデフォルト外観）
+   ========================================== */
+:root,
+:root[data-theme='light'] {
+	/* フォレストグリーンのアクセント */
+	--sl-color-accent-low: #dcf0d8;
+	--sl-color-accent: #3fa34d;
+	--sl-color-accent-high: #1f6b2c;
+
+	/* 文字と背景（暖色よりのアイボリーは維持しつつ、緑寄りに調整） */
+	--sl-color-white: #23281f; /* 実質「最も濃い文字色」として使用 */
+	--sl-color-gray-1: #33392c;
+	--sl-color-gray-2: #626a54;
+	--sl-color-gray-3: #8b9279;
+	--sl-color-gray-4: #c4cbb3;
+	--sl-color-gray-5: #e4ecd9; /* ボーダー・区切り線 */
+	--sl-color-gray-6: #f6f8ef; /* ページ全体の背景 */
+	--sl-color-gray-7: #ffffff; /* カードなど、背景より明るい面 */
+	--sl-color-black: #ffffff;
+
+	/* サイドバーだけ本文より一段明るい/白寄りのトーンに引き上げる */
+	--sl-color-bg: var(--sl-color-gray-6);
+	--sl-color-bg-nav: var(--sl-color-gray-6);
+	--sl-color-bg-sidebar: #fbfdf7;
+	--sl-color-bg-inline-code: var(--sl-color-gray-5);
+	--sl-color-text: var(--sl-color-white);
+	--sl-color-text-accent: var(--sl-color-accent-high);
+	--sl-color-hairline: var(--sl-color-gray-5);
+	--sl-color-hairline-light: var(--sl-color-gray-4);
+
+	--sl-border-radius: 1rem;
+	--sl-border-radius-sm: 0.6rem;
+	--sl-content-width: 78rem;
+}
+
+/* ==========================================
+   2. ダークモード（トグルで切り替えた時用。
+      暖色トーンを保ったまま暗くする）
+   ========================================== */
+:root[data-theme='dark'] {
+	--sl-color-accent-low: #1e3a20;
+	--sl-color-accent: #4fbf5f;
+	--sl-color-accent-high: #a3e6ab;
+
+	--sl-color-white: #eef2e8;
+	--sl-color-gray-1: #d9e0cd;
+	--sl-color-gray-2: #a7b096;
+	--sl-color-gray-3: #7a8268;
+	--sl-color-gray-4: #4c5340;
+	--sl-color-gray-5: #333a2a;
+	--sl-color-gray-6: #1a1f15; /* 背景 */
+	--sl-color-gray-7: #222819; /* サイドバーはここより明るくして「トーンを上げる」 */
+	--sl-color-black: #0e120a;
+
+	--sl-color-bg: var(--sl-color-gray-6);
+	--sl-color-bg-nav: var(--sl-color-gray-6);
+	--sl-color-bg-sidebar: #242b1c;
+	--sl-color-bg-inline-code: var(--sl-color-gray-5);
+	--sl-color-text: var(--sl-color-white);
+	--sl-color-hairline: var(--sl-color-gray-5);
+}
+
+body {
+	background-color: var(--sl-color-bg) !important;
+	color: var(--sl-color-text) !important;
+}
+
+/* ==========================================
+   3. ヘッダー・サイドバー
+   ========================================== */
+.header {
+	border-bottom: 1px solid var(--sl-color-hairline) !important;
+	background-color: var(--sl-color-bg-nav) !important;
+}
+
+.sidebar-pane {
+	border-right: none !important; /* スクショでは境界線がほぼ見えない */
+	background-color: var(--sl-color-bg-sidebar) !important;
+}
+
+/* サイドバーの現在地・ホバーを丸ピル型でハイライト */
+.sidebar nav a {
+	border-radius: var(--sl-border-radius-sm) !important;
+	transition: background-color 0.15s ease;
+}
+
+.sidebar nav a:hover {
+	background-color: var(--sl-color-gray-5) !important;
+}
+
+.sidebar nav a[aria-current='page'] {
+	background-color: var(--sl-color-gray-5) !important;
+	color: var(--sl-color-white) !important;
+	font-weight: 600;
+}
+
+/* ==========================================
+   4. カードデザイン（白寄りの面 + 大きな角丸 + 薄い影）
+   ========================================== */
+.card-grid {
+	gap: 1.25rem !important;
+}
+
+.card {
+	padding: 1.5rem !important;
+	border-radius: var(--sl-border-radius) !important;
+	border: 1px solid var(--sl-color-hairline) !important;
+	background-color: var(--sl-color-gray-7) !important;
+	box-shadow: 0 1px 3px rgba(42, 36, 32, 0.04);
+	transition: all 0.2s ease !important;
+}
+
+.card:hover {
+	border-color: var(--sl-color-accent) !important;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px -6px rgba(63, 163, 77, 0.25) !important;
+}
+
+.card .title {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 1.05rem !important;
+	font-weight: 700 !important;
+	color: var(--sl-color-white) !important;
+	margin-bottom: 0.35rem;
+}
+
+/* タイトル先頭の絵文字アイコンを少し大きく */
+.card .icon {
+	font-size: 1.3em;
+	color: var(--sl-color-accent) !important;
+}
+
+.card > p,
+.card .body {
+	color: var(--sl-color-gray-2) !important;
+	font-size: 0.9rem !important;
+	line-height: 1.6;
+}
+
+.card a {
+	display: inline-block;
+	margin-top: 0.75rem;
+	font-weight: 600;
+	color: var(--sl-color-accent-high) !important;
+	text-decoration: none;
+}
+
+.card a:hover {
+	text-decoration: underline;
+}
+
+/* ==========================================
+   5. セクション見出し（絵文字 + 太字大見出し）
+   ========================================== */
+h2 {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-weight: 800 !important;
+}
+
+/* ==========================================
+   6. 右カラム TOC（黒い縦線 + 太字でアクティブ表示）
+   ========================================== */
+.right-sidebar nav a {
+	color: var(--sl-color-gray-3) !important;
+	border-left: 2px solid transparent !important;
+	padding-left: 0.75rem !important;
+	transition: all 0.15s ease;
+}
+
+.right-sidebar nav a[aria-current='true'],
+.right-sidebar nav a.current {
+	color: var(--sl-color-white) !important;
+	font-weight: 700 !important;
+	border-left: 2px solid var(--sl-color-white) !important;
+}
+
+/* ==========================================
+   7. 前後ページカード
+   ========================================== */
+.pagination-links a {
+	border-radius: var(--sl-border-radius) !important;
+	border: 1px solid var(--sl-color-hairline) !important;
+	background-color: var(--sl-color-gray-7) !important;
+	transition: all 0.2s ease !important;
+}
+
+.pagination-links a:hover {
+	border-color: var(--sl-color-accent) !important;
+	transform: translateY(-2px);
+}
+
+/* ==========================================
+   8. 注意書き（Aside）・コードブロック
+   ========================================== */
+.starlight-aside {
+	border-radius: var(--sl-border-radius-sm) !important;
+	border-width: 1px !important;
+	background-color: var(--sl-color-gray-7) !important;
+}
+
+pre {
+	border-radius: var(--sl-border-radius-sm) !important;
+	border: 1px solid var(--sl-color-hairline) !important;
+}
+
+code {
+	border-radius: 0.35rem;
+}
+
+/* ==========================================
+   9. 検索ボックス
+   ========================================== */
+site-search button {
+	border-radius: 999px !important; /* スクショはかなり丸みの強いピル型 */
+	border: 1px solid var(--sl-color-hairline) !important;
+	background-color: var(--sl-color-gray-7) !important;
+}

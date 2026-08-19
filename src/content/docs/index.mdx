@@ -1,40 +1,60 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: NUG Docs
+description: Nekozouneko Unofficial Guide
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  tagline: NEarth・Life・CHO の非公式攻略・ドキュメントサイト
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: NEarth から始める
+      link: /nearth/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
-      variant: minimal
+      variant: primary
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
+## カテゴリから探す
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+<CardGrid>
+  <Card title="NEarth" icon="rocket">
+    地球再現ワールドの基本ガイド・ルール・コマンド解説
+    
+    [NEarthドキュメントを見る](/nearth/)
+  </Card>
+
+  <Card title="Life" icon="heart">
+    生活要素・サーバー仕様・暮らしに役立つマニュアル
+    
+    [Lifeドキュメントを見る](/life/)
+  </Card>
+
+  <Card title="CHO" icon="star">
+    CHOワールドの独自システムと攻略情報
+    
+    [CHOドキュメントを見る](/cho/)
+  </Card>
+
+  <Card title="mcMMO" icon="setting">
+    スキルやアビリティのレベルアップと効果一覧
+    
+    [mcMMOドキュメントを見る](/mcmmo/)
+  </Card>
+
+  <Card title="Lands" icon="open-book">
+    土地保護・タウンシステム（Lands）の使い方・権限設定
+    
+    [Landsドキュメントを見る](/lands/)
+  </Card>
+
+  <Card title="QuickShop" icon="add-document">
+    プレイヤーショップの開設手順と取引のコツ
+    
+    [QuickShopドキュメントを見る](/quickshop/)
+  </Card>
+
+  <Card title="Jobs" icon="pencil">
+    職業（Jobs）の選び方と効率的なお金稼ぎ
+    
+    [Jobsドキュメントを見る](/jobs/)
+  </Card>
 </CardGrid>
